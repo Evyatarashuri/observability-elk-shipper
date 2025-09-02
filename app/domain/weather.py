@@ -1,9 +1,8 @@
 from dataclasses import dataclass
 from typing import Dict, Any
 
-
 @dataclass
-class WeatherData:
+class WeatherLog:
     city: str
     temperature_celsius: float
     description: str
@@ -16,3 +15,5 @@ class WeatherData:
             "description": self.description,
             "source_provider": self.source_provider,
         }
+
+# Serialization from WeatherLog object to dict / JSON to send to external API (Logz.io, Elastic etc.)

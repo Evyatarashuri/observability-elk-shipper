@@ -2,3 +2,8 @@ requests
 pydantic
 logzio-python-handler
 pytest
+celery
+redis
+python-dotenv
+pydantic_settings
+elasticsearch==8.11.1

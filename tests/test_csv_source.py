@@ -1,7 +1,7 @@
 import pytest
 import tempfile
 from app.sources.csv_source import CSVSource
-from app.models.weather import WeatherData
+from app.domain.weather import WeatherLog
 
 
 def test_csvsource_fetch():

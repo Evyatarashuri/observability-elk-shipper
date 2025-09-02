@@ -1,13 +1,8 @@
-# Logz.io Weather Data Shipper
 
-A standalone, production-ready command-line application written in **Python** that polls weather data from multiple sources, normalizes it into a unified JSON schema, and ships it reliably to **Logz.io**.  
+# Overview
 
-Supports:
-- **OpenWeatherMap API**
-- **WeatherAPI.com API**
-- **Local CSV file**
-
----
+This project demonstrates an observability pipeline that collects data from multiple sources (APIs and CSV files), transforms it into a unified format, and ships it to external destinations such as Elasticsearch and Logz.io.
+The stack includes Celery workers with Redis as broker, Elasticsearch for log storage, and Kibana for visualization.
 
 ## Features
 - Modular source architecture (easily add new sources).
@@ -18,55 +13,28 @@ Supports:
 - Unit tests for transformation and CSV parsing.
 - Dockerized for portability.
 
----
 
-## 🗂 Project Structure
+## Configuration
 
-
-logz-project/
-┣ app/
-┃ ┣ models/ # WeatherData dataclass
-┃ ┣ sources/ # OpenWeatherMap, WeatherAPI, CSV source implementations
-┃ ┣ logger_config.py # Central logger with Logz.io handler
-┃ ┣ main.py # Entry point
-┃ ┗ init.py
-┣ tests/ # Unit tests (pytest)
-┣ Dockerfile
-┣ docker-compose.yml
-┣ .env
-┗ .github/ # GitHub Actions (CI workflow)
-
-
-
----
-
-## ⚙️ Configuration
-
-Create a `.env` file in the root directory:
+Create a `.env` file in the project root (do not commit this file).
+Use the provided example.env as a reference:
 
 ```env
-# API Keys
-OWM_API_KEY=your_openweathermap_key
-WAPI_API_KEY=your_weatherapi_key
-
-# Logz.io credentials
+# Logz.io
 LOGZ_TOKEN=your_logzio_token
 LOGZ_LISTENER=https://listener.logz.io:8071
-LOGZ_TYPE=weather
-SHIPPER_NAME=multi-source-weather-shipper
 
-# Sources
+# Elastic
+ELASTIC_URL=http://elasticsearch:9200
+ELASTIC_INDEX=weather-logs
+
+# Redis / Celery
+BROKER_URL=redis://redis:6379/0
+CELERY_RESULT_BACKEND=redis://redis:6379/1
+
+# Data Sources
 DATA_SOURCES=owm,wapi,file
-OWM_CITIES="berlin,tel aviv"
-WAPI_CITIES="sydney,haifa"
-CSV_FILE=weather_data.csv
-
-# Polling
-POLL_INTERVAL=60   # in seconds
-
-link to ChatGPT conversation:
-https://chatgpt.com/share/68aeef5f-9ac0-800b-9def-53e2667b1ec0
-
-# Photos
-
-![logs](photos/screenshot.png)
+CSV_FILE=/app/weather_data.csv
+OWM_API_KEY=your_owm_api_key
+WAPI_API_KEY=your_wapi_api_key
+'''
